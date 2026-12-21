@@ -1,0 +1,100 @@
+{
+  "info": {
+    "_postman_id": "b3b90c22-3382-4bd3-89db-8c544ba1f368",
+    "name": "API Testing Collection",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60798495",
+    "_collection_link": "https://go.postman.co/collection/60798495-b3b90c22-3382-4bd3-89db-8c544ba1f368?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get All Users",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "// Test 1: Validate status code",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Validate response time",
+              "pm.test(\"Response time is less than 2000ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "",
+              "// Test 3: Validate JSON response",
+              "pm.test(\"Response should be valid JSON\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "// Test 4: Validate response is an array",
+              "pm.test(\"Response should be an array\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response).to.be.an(\"array\");",
+              "});",
+              "",
+              "// Test 5: Validate user details",
+              "pm.test(\"User details should contain required fields\", function () {",
+              "    const users = pm.response.json();",
+              "",
+              "    pm.expect(users.length).to.be.above(0);",
+              "    pm.expect(users[0]).to.have.property(\"id\");",
+              "    pm.expect(users[0]).to.have.property(\"name\");",
+              "    pm.expect(users[0]).to.have.property(\"email\");",
+              "});",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/users",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "users"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/users/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "users",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
