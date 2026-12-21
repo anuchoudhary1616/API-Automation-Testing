@@ -15,10 +15,13 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
+
+      - name: Check Node version
+        run: node -v
 
       - name: Install Newman
         run: npm install -g newman
 
       - name: Run Postman Collection
-        run: newman run collections/API Testing Collection1.postman_collection.json
+        run: newman run collections/User_API_Collection.json
